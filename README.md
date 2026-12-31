@@ -1,19 +1,33 @@
 # AI Resume Analyzer
 
-A web application built using Python, Flask, and the GPT-4 API to parse resumes and generate keyword-match insights for job descriptions.
+**Author:** Srajan Mishra ([GitHub](https://github.com/2311Srajan) · [LinkedIn](https://linkedin.com/in/srajanmishra23))
 
-## Tech Stack
-* **Backend:** Python, Flask
-* **AI Integration:** OpenAI GPT-4 API
-* **Deployment:** AWS EC2
+A Flask app that compares a resume with a job description. It shows a skill match score, the skills found and the skills missing.
 
-## Key Features
-* Parses uploaded resumes and extracts core skills and qualifications.
-* Compares candidate profiles against targeted job descriptions to generate keyword-match scores.
-* Handles API integration and error cases smoothly.
+## What it does
 
-## How to Run
-1. Clone the repository: `git clone https://github.com/2311Srajan/AI-Resuyme-Analyzer-with-LLM-.git`
-2. Install dependencies: `pip install -r requirements.txt`
-3. Add your OpenAI API key in `.env`
-4. Run the application: `python app.py`
+- Takes a resume as a PDF or as pasted text.
+- Finds about 55 common tech skills, including other spellings such as "ReactJS" or "k8s". This part runs locally and needs no API key.
+- Can add written feedback from an OpenAI model. This is optional and off by default. If the AI call fails, the skill match still works.
+
+The score is the share of known skills in the job description that the resume also names. It is not the score of any company's hiring system.
+
+## Run
+
+```bash
+pip install -r requirements.txt
+python app.py        # http://127.0.0.1:5000
+```
+
+For AI feedback, copy `.env.example` to `.env` and add your OpenAI key.
+
+## Test
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests cover similar names (Java and JavaScript), PDF upload, unreadable and oversized files, and a failing AI service. The AI call itself is replaced by a stand-in in the tests.
+
+Built with AI coding tools.
