@@ -2,6 +2,8 @@
 
 **Author:** Srajan Mishra ([GitHub](https://github.com/2311Srajan) · [LinkedIn](https://linkedin.com/in/srajanmishra23))
 
+**Live demo:** https://resume-analyzer-4jlf.onrender.com (free hosting: the first visit can take about a minute)
+
 A Flask app that compares a resume with a job description. It shows a skill match score, the skills found and the skills missing.
 
 ## What it does
